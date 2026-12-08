@@ -11,18 +11,19 @@ class Solution:
 
             if i in memo:
                 return memo.get(i)
-            b1 = 0
-            if nums[i] < nums[i + 1]:
-                b1 = 1 + dfs(i + 1)
 
-            b2 = dfs(i + 1)
-            res = max(b1, b2)
-            memo[i] = res
-            return res
-            
+            count = 1
+            for j in range(i + 1, len(nums)):
+                if nums[j] > nums[i]:
+                    count = max(count, 1 + dfs(j))
 
+            memo[i] = count
+            return count
 
-        longest = dfs(0)
+        longest = 0
+        for i in range(len(nums)):
+
+            longest = max(longest, dfs(i))
 
 
         return longest
@@ -33,4 +34,4 @@ def run_case(nums: List[int]) -> None:
     print(f"  got={Solution().lengthOfLIS(nums)}")
 
 
-run_case([9, 1, 2, 3, 3, 7])
+run_case([9, 1, 4, 2, 3,3, 7])
